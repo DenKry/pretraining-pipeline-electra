@@ -1,0 +1,41 @@
+model:
+  
+  discriminator:          "jhu-clsp/mmBERT-small"
+  generator_base:         "jhu-clsp/ettin-encoder-17m"  # только архитектура, веса с нуля
+  tokenizer:              "jhu-clsp/mmBERT-small"
+  attn_implementation:    "eager"                       # "flash_attention_2" на Ampere+ GPU
+  gradient_checkpointing: true
+
+dataset:
+  repo_id:    "denkry/mmbert-pretraining-corpus"  # 1.98M строк, 7.95 GB, 4 языка (EN 50% + LT/LV/ET)
+  streaming:  true
+  text_field: "text"
+  val_size:   1000  # первые 1000 строк — val; остальные — train
+
+training:
+  output_dir:            "output/preliminary"
+  # 1.98M строк / global_batch 256 = ~7,770 шагов = 1 эпоха (модель видит каждый сиквенс 1 раз)
+  # Full run (след. год): ~40_000 шагов (5 эпох)
+  max_steps:             8000
+  per_device_batch:      2
+  gradient_accumulation: 128        # global_batch = 2 × 128 = 256
+  learning_rate:         2.0e-4
+  weight_decay:          0.01
+  warmup_steps:          800        # 10% от max_steps
+  lr_scheduler:          "linear"   # warmup → линейный decay до 0
+  precision:             "auto"     # bf16 если поддерживается, иначе fp16
+  logging_steps:         50
+  save_steps:            2000
+  max_seq_length:        1024
+  mlm_probability:       0.15
+  gradient_clip_val:     1.0        # норм-клиппинг градиентов
+  filter_bias_wd:        true       # no weight_decay для bias и LayerNorm
+
+electra:
+  rtd_lambda: 50  # total_loss = mlm_loss + 50 × rtd_loss
+
+wandb:
+  project: "mmbert-electra-baltic"
+  entity:  "denyskrysanov-kaunas-university-of-technology"
+  report_to: "wandb"
+  mode: "online"  # полный онлайн-логинг
