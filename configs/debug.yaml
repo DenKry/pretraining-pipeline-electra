@@ -3,27 +3,27 @@ model:
   generator_base:         "jhu-clsp/ettin-encoder-17m"
   tokenizer:              "jhu-clsp/mmBERT-small"
   attn_implementation:    "eager"
-  gradient_checkpointing: false  # не нужен при batch=1
+  gradient_checkpointing: false
 
 dataset:
   repo_id:    "denkry/mmbert-pretraining-corpus"
   streaming:  true
   text_field: "text"
-  val_size:   10  # минимум для проверки val loop
+  val_size:   10  # min for val loop
 
 training:
   output_dir:            "output/debug"
-  max_steps:             20   # просто убедиться что код без ошибок
+  max_steps:             20
   per_device_batch:      1
-  gradient_accumulation: 1    # global_batch = 1
+  gradient_accumulation: 1        # global_batch = 1
   learning_rate:         2.0e-4
   weight_decay:          0.01
   warmup_steps:          5
   lr_scheduler:          "linear"
-  precision:             "no"  # fp32, CPU-friendly
+  precision:             "no"     #CPU-friendly//fp32
   logging_steps:         1
-  save_steps:            9999  # не сохраняем при дебаге
-  max_seq_length:        128   # короткие сиквенсы — быстро
+  save_steps:            9999     # no checkpoints for debug
+  max_seq_length:        128      # shorts seqs for checking
   mlm_probability:       0.15
   gradient_clip_val:     1.0
   filter_bias_wd:        true
@@ -34,5 +34,5 @@ electra:
 wandb:
   project: "mmbert-electra-baltic"
   entity:  "denyskrysanov-kaunas-university-of-technology"
-  report_to: "wandb"
-  mode: "online"
+  report_to: "none"
+  mode: "disabled"

@@ -16,7 +16,7 @@ wandb login
 ## Run
 
 ```bash
-python train.py configs/train.yaml   # full run (~8000 steps, 1 GPU)
+python train.py configs/train.yaml   # full run (8000ish steps, 1 GPU)
 python train.py configs/debug.yaml   # smoke test (20 steps, CPU)
 ```
 

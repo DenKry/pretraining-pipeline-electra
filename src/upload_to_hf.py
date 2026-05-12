@@ -39,5 +39,4 @@ api.upload_file(
     repo_id=REPO_ID,
     repo_type="dataset",
 )
-
-print(f"\n✓ https://huggingface.co/datasets/{REPO_ID}")
+print(f"\n https://huggingface.co/datasets/{REPO_ID}")

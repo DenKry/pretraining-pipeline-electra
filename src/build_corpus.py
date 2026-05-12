@@ -139,7 +139,6 @@ def shuffle():
     print(f"  → {final.name}  ({final.stat().st_size / 1e9:.1f} GB)")
 
 
-# Main
 if __name__ == "__main__":
     print(f"Loading tokenizer: {TOKENIZER} ...")
     tok = AutoTokenizer.from_pretrained(TOKENIZER)
@@ -154,7 +153,6 @@ if __name__ == "__main__":
                 raise
             except Exception as e:
                 print(f"\n[{cfg['lang'].upper()}] error: {e}")
-                print("  retrying in 30s ...")
                 time.sleep(30)
 
     shuffle()
